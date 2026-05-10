@@ -1,13 +1,12 @@
 package com.example.UppgiftDel3Integrationstest.Services;
 
-import java.util.List;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 public class ProductService {
-    public void getAllProducts () {
+    public HttpResponse<String> getAllProducts () {
             HttpClient client = HttpClient.newHttpClient();
 
             HttpRequest request = HttpRequest.newBuilder()
@@ -15,9 +14,9 @@ public class ProductService {
                     .GET()
                     .build();
 
-            client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                    .thenApply(HttpResponse::body)
-                    .thenAccept(System.out::println)
+            var response = client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                     .join();
+
+            return response;
       }
 }
